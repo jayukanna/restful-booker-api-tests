@@ -14,7 +14,7 @@ test('Test Covering all four CRUD operations', async ({ request }) => {
 
     expect(tokenResponse.status()).toBe(200);
     const tokenBody = await tokenResponse.json();
-    expect(tokenBody.token).toBeTruthy;
+    expect(tokenBody.token).toBeTruthy();
 
     /* Create a new booking */
 
@@ -38,6 +38,7 @@ test('Test Covering all four CRUD operations', async ({ request }) => {
     expect(createBooking.status()).toBe(200);
     const createBookingBody = await createBooking.json();
     console.log(createBookingBody);
+    
 
     /* Get the Booking ID and verify the firstname */
     const bookingId = createBookingBody.bookingid;
@@ -48,8 +49,8 @@ test('Test Covering all four CRUD operations', async ({ request }) => {
     expect(getBookingDetails.status()).toBe(200);
     const NewBookingDetailsBody = await getBookingDetails.json();
 
-    console.log(NewBookingDetailsBody.firstname);
-
+    
+expect(NewBookingDetailsBody.firstname).toBe('Maha');
 
     /* Update the newly created booking */
 
